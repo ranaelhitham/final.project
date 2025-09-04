@@ -1,0 +1,17 @@
+<h1>Order {{ order.id }}</h1>
+<p>Customer: {{ order.customer_name }}</p>
+<p>Phone: {{ order.phone }}</p>
+<p>Date: {{ order.created_at }}</p>
+
+<h2>Items</h2>
+<ul>
+  {% for oi in items %}
+    <li>{{ oi.item.name }} (x{{ oi.quantity }}) - {{ oi.item.price }}</li>
+  {% endfor %}
+</ul>
+
+<p><b>Total: {{ total }}</b></p>
+
+<a href="{% url 'order_add_item' order.pk %}">Add Item</a> |
+<a href="{% url 'order_delete' order.pk %}">Delete Order</a> |
+<a href="{% url 'order_list' %}">Back to Orders</a>

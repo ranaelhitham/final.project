@@ -1,0 +1,14 @@
+<h1>{{ customer.name }}</h1>
+<p>Phone: {{ customer.phone }}</p>
+<p>Email: {{ customer.email }}</p>
+
+<h2>Orders</h2>
+<ul>
+  {% for order in orders %}
+    <li>Order {{ order.id }} - {{ order.customer_name }}</li>
+  {% empty %}
+    <li>No orders yet.</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'customer_list' %}">Back to Customers</a>

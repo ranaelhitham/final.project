@@ -1,0 +1,8 @@
+<h1>{% if customer %}Edit{% else %}Add{% endif %} Customer</h1>
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="name" placeholder="Name" value="{{ customer.name|default:'' }}"><br>
+  <input type="text" name="phone" placeholder="Phone" value="{{ customer.phone|default:'' }}"><br>
+  <input type="email" name="email" placeholder="Email" value="{{ customer.email|default:'' }}"><br>
+  <button type="submit">Save</button>
+</form>
